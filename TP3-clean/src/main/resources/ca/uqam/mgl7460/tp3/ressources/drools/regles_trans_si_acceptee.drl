@@ -1,0 +1,13 @@
+package ca.uqam.mgl7460.tp3.ressources.drools;
+
+import ca.uqam.mgl7460.tp3.ressources.types.domaine.DemandePret;
+import ca.uqam.mgl7460.tp3.ressources.types.domaine.Resultat;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+rule "Si Acceptee"
+when
+    $d: DemandePret( resultatTraitement != null, resultatTraitement.resultat != Resultat.REFUSEE )
+    $b: AtomicBoolean()
+then
+    $b.set(true);
+end

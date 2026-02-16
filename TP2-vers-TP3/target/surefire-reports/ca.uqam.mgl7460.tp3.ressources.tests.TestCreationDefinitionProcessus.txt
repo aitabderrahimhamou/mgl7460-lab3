@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: ca.uqam.mgl7460.tp3.ressources.tests.TestCreationDefinitionProcessus
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.094 s -- in ca.uqam.mgl7460.tp3.ressources.tests.TestCreationDefinitionProcessus

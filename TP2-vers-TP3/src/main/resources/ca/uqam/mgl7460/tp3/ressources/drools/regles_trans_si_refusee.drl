@@ -1,0 +1,50 @@
+package ca.uqam.mgl7460.tp3.ressources.drools;
+
+// Déclaration de l’unité de règles Drools.
+// Cette Rule Unit regroupe les règles de décision
+// relatives au traitement des prêts hypothécaires.
+unit PretsHypothecairesRuleUnitData;
+
+import ca.uqam.mgl7460.tp3.ressources.types.domaine.DemandePret;
+import ca.uqam.mgl7460.tp3.ressources.types.domaine.Resultat;
+import ca.uqam.mgl7460.tp3.ressources.types.domaine.ResultatTraitement;
+import ca.uqam.mgl7460.tp3.ressources.types.processus.instances.InstanceProcessus;
+import ca.uqam.mgl7460.tp3.ressources.types.processus.instances.ResultatTransition;
+
+/**
+ * Règle : Transition si refusée
+ *
+ * Cette règle valide la transition du processus
+ * lorsque la demande de prêt a été refusée.
+ */
+rule "Transition si refusee"
+
+    // Priorité élevée afin d’assurer que cette règle
+    // soit évaluée avant d’autres règles de transition.
+    salience 10
+
+when
+    // Instance du processus métier en cours
+    $p  : InstanceProcessus()
+
+    // Demande de prêt associée à l’instance du processus
+    $dp : DemandePret() from $p.getDemandePret()
+
+    // Résultat du traitement de la demande :
+    // la règle s’active uniquement si le prêt est REFUSÉ
+    $rt : ResultatTraitement( resultat == Resultat.REFUSEE )
+          from $dp.getResultatTraitement()
+
+    // Résultat de la transition :
+    // la transition n’a pas encore été validée
+    $r  : ResultatTransition( ok == false )
+
+then
+    // Validation de la transition du processus
+    $r.setOk(true);
+
+    // Mise à jour du fait dans le moteur Drools
+    // afin de déclencher une éventuelle réévaluation des règles
+    update($r);
+
+end

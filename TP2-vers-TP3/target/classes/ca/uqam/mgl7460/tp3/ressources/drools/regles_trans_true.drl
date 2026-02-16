@@ -1,0 +1,42 @@
+package ca.uqam.mgl7460.tp3.ressources.drools;
+
+// Déclaration de l’unité de règles Drools.
+// Cette Rule Unit regroupe l’ensemble des règles
+// contrôlant les transitions du processus de prêt hypothécaire.
+unit PretsHypothecairesRuleUnitData;
+
+import ca.uqam.mgl7460.tp3.ressources.types.processus.instances.InstanceProcessus;
+import ca.uqam.mgl7460.tp3.ressources.types.processus.instances.ResultatTransition;
+
+/**
+ * Règle : Transition toujours vraie
+ *
+ * Cette règle représente une transition par défaut.
+ * Elle permet de valider une transition lorsqu’aucune
+ * condition métier spécifique (acceptation ou refus)
+ * n’est requise.
+ */
+rule "Transition toujours vraie"
+
+    // Priorité élevée pour garantir que la transition
+    // soit validée rapidement lorsqu’aucune autre règle
+    // plus spécifique ne s’applique.
+    salience 10
+
+when
+    // Instance du processus métier en cours
+    $p : InstanceProcessus()
+
+    // Résultat de la transition :
+    // la transition n’a pas encore été validée
+    $r : ResultatTransition( ok == false )
+
+then
+    // Validation systématique de la transition
+    $r.setOk(true);
+
+    // Mise à jour du fait dans le moteur Drools
+    // afin de notifier le moteur de règles du changement d’état
+    update($r);
+
+end
